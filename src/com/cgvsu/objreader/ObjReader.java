@@ -108,11 +108,15 @@ public class ObjReader {
 			parseFaceWord(s, onePolygonVertexIndices, onePolygonTextureVertexIndices, onePolygonNormalIndices, lineInd);
 		}
 
-		Polygon result = new Polygon();
-		result.setVertexIndices(onePolygonVertexIndices);
-		result.setTextureVertexIndices(onePolygonTextureVertexIndices);
-		result.setNormalIndices(onePolygonNormalIndices);
-		return result;
+        Polygon result = new Polygon();
+        result.setVertexIndices(onePolygonVertexIndices);
+        if (!onePolygonTextureVertexIndices.isEmpty()) {
+            result.setTextureVertexIndices(onePolygonTextureVertexIndices);
+        }
+        if (!onePolygonNormalIndices.isEmpty()) {
+            result.setNormalIndices(onePolygonNormalIndices);
+        }
+        return result;
 	}
 
 	// Обратите внимание, что для чтения полигонов я выделил еще один вспомогательный метод.
